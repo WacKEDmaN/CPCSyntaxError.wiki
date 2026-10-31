@@ -1,0 +1,93 @@
+# Expansions
+
+Fit expansions in the **Expansions** menu or in **Window → Settings → Expansions**. Most of them need a reset to start; the program does that for you when you fit them.
+
+| Expansion | Page or section |
+|---|---|
+| M4 Board (SD card, WiFi) | [M4 Board](M4-Board) |
+| Symbiface II, SYMBiFACE III, X-MASS | [SYMBiFACE II and III](SYMBiFACE-II-and-III) |
+| GFX9000 (Yamaha V9990) and Video9000 | [GFX9000](GFX9000) |
+| Multiface II | [below](#multiface-ii) |
+| RS232C serial interface | [below](#rs232c-serial-interface) |
+| Dobbertin HD20 hard disc | [below](#dobbertin-hd20-hard-disc) |
+| Printer port: printers and DACs | [below](#the-printer-port) |
+| PlayCity | [below](#playcity) |
+| OPL4 sound card | [below](#opl4-sound-card) |
+| Speech: SSA-1, dk'tronics, LambdaSpeak 3 | [below](#speech) |
+| RAM boards | [Machines and ROMs](Machines-and-ROMs#ram) |
+| Expansion ROMs | [Machines and ROMs](Machines-and-ROMs#roms) |
+| Mouse interfaces, lightguns | [Keyboard, joysticks and mice](Keyboard-Joysticks-and-Mice) |
+
+## Multiface II
+
+Romantic Robot's freezer.
+
+- Fit it with **Expansions → Multiface II**.
+- **F10** (or **Multiface II: STOP**) is its STOP button. Its menu, save and reload work.
+- Its ROM is not included. Put a file with `multiface` in its name in the `roms` folder.
+
+## RS232C serial interface
+
+The Amstrad RS232C (and Pace) card: a Z80 DART at &FADC to &FADF and an 8253 at &FBDC to &FBDF.
+
+The line can be:
+
+| Line | What it is |
+|---|---|
+| Listen on a port | Another program connects to this computer's port, for example `telnet localhost 2323` |
+| Connect to host:port | A TCP connection out, for example to a BBS or a telnet server |
+| Serial port | One of your computer's serial ports (`COM3`, `/dev/ttyUSB0`) |
+| Loopback plug | TXD to RXD, RTS to CTS, DTR to DCD |
+
+- **Accept other computers**: a listening port can be reached from your network. Off: only from this computer.
+- **Reconnect** opens the line again.
+- The card's ROM is not included. Put it in an expansion ROM slot if the software needs it.
+
+## Dobbertin HD20 hard disc
+
+A 21 MB hard disc (614 cylinders, 4 heads, 17 sectors) on SASI ports &FBE0 to &FBE4.
+
+1. **Expansions → Dobbertin HD20 (hard disc) → Image...**: choose the image file (`.img`). **Remove the image** takes it out.
+2. Put the **X-DDOS 2.10** ROM in an expansion ROM slot. X-DDOS gives the hard disc drives (D: and on).
+
+With no image set, an SF3 USB stick's `HD20\HD20_01.IMG` is used, when a SYMBiFACE III is fitted.
+
+## The printer port
+
+**Expansions → Printer port**:
+
+| Choice | What it is |
+|---|---|
+| Nothing | No device |
+| Text printer | The printed text, in the **Printer** window |
+| Dot-matrix printer | The printed pages as pictures, with the Epson graphics codes |
+| DigiBlaster | An 8-bit DAC on the printer port |
+| AmDrum | The Cheetah AmDrum DAC |
+
+**Show printer output** opens the **Printer** window. Refer to [Cheats, graphics finder and printer](Cheats-Graphics-Finder-and-Printer#printer).
+
+## PlayCity
+
+TotO's PlayCity: two YMZ294 chips (six more AY channels, in stereo, one chip on each side) and a Z80 CTC for raster NMIs and IM2 timer interrupts, at &F880 to &F988. Fit it with **Expansions → PlayCity**.
+
+## OPL4 sound card
+
+A MoonSound-style OPL4 (YMF278B) on the AMSDAP at &FFC4 and &FF7E: 18 FM channels and 24 wavetable channels. SymbOS and SymAmp use it for FM, MOD and wavetable music.
+
+- **Sample RAM**: choose the size of its sample RAM.
+- The General MIDI instruments need Yamaha's YRW801 sample ROM. It is not included. **Get it...** asks for the file. Without it, the GM instruments are silent, and the other sounds work.
+
+## Speech
+
+**Expansions → Speech synthesiser**:
+
+| Choice | What it is |
+|---|---|
+| No speech synthesiser | |
+| Amstrad SSA-1 (&FBEE) | The SP0256-AL2 speech chip |
+| dk'tronics (&FBFE) | The SP0256-AL2 speech chip |
+| LambdaSpeak 3 + MP3 module | The LambdaSpeak 3 |
+
+- The SSA-1 and dk'tronics need the SP0256-AL2 ROM (`sp0256-al2.bin`, 2 KB). It is not included. The program asks for it; without it the chip is silent.
+- **LambdaSpeak 3**: its Epson and DECtalk speech uses the voices of your computer: the Windows voices, `say` on macOS, `espeak-ng` on Linux.
+- **MP3 card folder...**: the micro-SD card of the LambdaSpeak 3's Catalex MP3 module. It has folders `01`, `02`, ... of files named `001xxx.mp3`, `002xxx.mp3`, ... LambdaSpeak 3's `MP3.BAS` plays them.

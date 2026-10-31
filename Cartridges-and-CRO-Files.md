@@ -1,0 +1,77 @@
+# Cartridges and CRO files
+
+## Cartridges
+
+The 464 Plus, 6128 Plus and GX4000 take cartridges. Use the **Cartridge** window or **Media → Cartridge → Load cartridge (.cpr, .cro)...**, or drop the file on the window.
+
+- **CPR** is the usual cartridge image format. A raw cartridge image (`.bin`, whole 16 KB pages) also loads.
+- **Eject** takes the cartridge out: the machine starts without it (a Plus on its system cartridge).
+- On a classic CPC, a cartridge cannot be used: load it on a Plus or GX4000. A CRO group of CPC ROMs is the exception (below).
+
+## CRO files
+
+A CRO file ("Containers ROms", by Logon-System) holds **groups** of ROMs.
+
+- A group of **bankable** ROMs is a Plus cartridge. The ROMs are its pages.
+- A group of **low**, **high** and **Multiface II** ROMs is a ROM set for a classic CPC: it starts the CPC with that OS, those upper ROMs in their slots, and that Multiface II ROM, until the next start or eject.
+- Each group has an **address mask** (GMSK): the cartridge address is ANDed with it. A 64K cartridge with mask &FFFF repeats through the 512K, as its ROM chip does. A page with no ROM reads 0.
+
+### Choose the group
+
+- When a CRO with more than one group loads, a box asks which group to run. **Keep the one running** keeps the group the CRO started with (the group with number 0, or the first group).
+- **Media → Cartridge → CRO group** changes the group of the CRO in the machine.
+- In the **CRO editor**, the **In the machine** list shows the groups of the CRO in the machine. Click one to run it.
+- On the command line, `--cro-group <n>` chooses the group.
+
+## The CRO editor
+
+Open it with **Tools → CRO editor**. It makes new CRO files and changes CRO files. The files it writes are the same, byte for byte, as Logon-System's CRO manager writes.
+
+### The file
+
+- **New**: a new CRO with one empty group.
+- **Open...**: open a CRO file. **Edit this file** opens the CRO in the machine.
+- **Save**, **Save as...**.
+
+### Groups
+
+The list shows each group: its number, label, number of ROMs, and whether it is a cartridge or CPC ROMs.
+
+- **Add group**: a new empty group with the next free number.
+- **Import a cartridge...**: a CPR file (its pages) or a raw cartridge image becomes a new group. Its mask is set so that its pages repeat as the ROM chip of that size does.
+- **Remove**, **Up**, **Down**.
+- **Run**: puts the editor's groups into the machine and runs the selected group, saved or not.
+
+For the selected group:
+
+- **Number (GNUM)**: a group's number. Two groups cannot have the same number.
+- **Label (GLBL)**.
+- **Mask (GMSK)**: none (&FFFFFFFF), 16K, 32K, 64K, 128K, 256K or 512K.
+
+### ROMs
+
+The list shows each ROM of the group: its name, its page or ROM number, and its size.
+
+- **Add a ROM file...**: a ROM file from your PC (an AMSDOS header is removed).
+  - Into a cartridge group, the file goes in as pages, 16K each, on the next free pages.
+  - Into a CPC group, it goes in as a high (upper) ROM on the lowest free ROM number.
+- **Remove**, **Up**, **Down**.
+
+For the selected ROM:
+
+- **Name (RID)**: up to 16 characters.
+- **Type (RTYP)**: Low (the OS), High (an upper ROM), Bankable (a cartridge page) or Multiface II.
+- **Logical (RLOG)**: for a high ROM, its upper ROM number (0 to 255).
+- **Physical (RPHY)**: for a bankable ROM, its cartridge page (0 to 31).
+- **Replace the bytes...**, **Save the bytes...**.
+
+### Problems
+
+Under the lists, the editor shows what is wrong, for example:
+
+- two groups with the same number;
+- two bankable ROMs on the same page, or a page past 31;
+- two high ROMs with the same number, or a number past 255;
+- more than one low ROM or Multiface II ROM in a group;
+- a ROM of a size the hardware does not have;
+- a group that mixes cartridge pages and CPC ROMs.
