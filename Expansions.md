@@ -28,7 +28,16 @@ The Albireo board has a CH376 chip with an SD card and a USB port. You can fit t
 - **SD card**: a folder on your PC. The CPC sees it as one FAT16 disc. What the CPC writes goes back into the folder. The default folder for board 1 is `albireo-sd` next to the program.
 - **USB port**: no device, a **USB stick** (a folder, as one FAT16 disc; default `albireo-usb`) or a **USB mouse** (your PC's mouse, for SymbOS and FutureOS).
 - **UniDOS** with its Albireo node finds the board at boot. Put UniDOS in a ROM slot below AMSDOS (7). SAVE and LOAD work on the card.
-- Only the Albireo 2.0 is emulated: no UART and no interrupt line. The software polls the chip.
+- An Albireo 2.0 has no interrupt line: the software polls the chip.
+
+### Albireo 1.1: the serial link
+
+Tick **Serial link (Albireo 1.1)** under Albireo 1 (in the menu: **Albireo 1.1: serial link (&FEB0)**). The board then has an SC16C650B UART at `&FEB0`-`&FEB7` with a USB serial link to another computer (up to 1.5 Mbaud), and its interrupts.
+
+- **Far end**: nothing, **Listen on a port**, **Connect to host:port**, a **Serial port** of your PC, or a **Loopback plug**. For a program on your PC that opens a COM port, use a virtual serial port pair (for example com0com) and give one of its ports here.
+- **Interrupts**: the UART's interrupt goes to the CPC's INT when MCR bit 2 (OUT1) is 0, and to NMI when MCR bit 3 (OUT2) is 0. The modem status register has the CRTC CURSOR signal (bit 2), the CH376's interrupt (bit 3), the far end's DTR (bit 1) and CTS (bit 0).
+- **DIP switches**: S1 the CH376's interrupt, S2 the CH376 reset with the CPC, S3 the far end's DTR resets the CPC, S4 the far end's DTR as an interrupt. The default is S1 and S2 on.
+- The manual's test program `16c650.bas` runs: with a loopback plug, what the CPC sends comes back.
 - On the command line: `--albireo <folder>` and `--albireo-usb <folder|mouse|none>` for board 1, `--albireo2` and `--albireo2-usb` for board 2 (refer to [Command line](Command-Line)).
 
 ## Multiface II

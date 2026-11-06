@@ -123,6 +123,8 @@ For example: `--mouse "w120;j5,60;j16,2;tDIR;kEnter;sshot.bmp"`. This is enough 
 | `--albireo <folder>` | An Albireo at `&FE80`, this folder its SD card (`-` for no card) |
 | `--albireo-usb <folder>` | Its USB port: a folder (a USB stick), `mouse` or `none` |
 | `--albireo2 <folder>`, `--albireo2-usb <folder>` | The same for a second Albireo at `&FE40` |
+| `--albireo-serial <line>` | Albireo 1 as an Albireo 1.1 with its serial link: `tcp:host:port`, `listen:port`, `com:COM3`, `loopback` or `-` |
+| `--albireo-switches <S1S2S3S4>` | Its DIP switches, four digits 0 or 1 (default `1100`) |
 | `--hd20 <file.img>` | A Dobbertin HD20 with this image |
 | `--serial <line>` | The RS232C card: `tcp:host:port`, `listen:port`, `com:COM3`, `loopback` |
 | `--gfx9000` | A GFX9000 |
