@@ -25,6 +25,8 @@ Because of this, put the Windows and Linux program in a folder that you can writ
 | `recordings/` | The default folder for video and sound recordings |
 | `symide/` | The Symbiface IDE drive (default folder) |
 | `SF3SD/` | The SYMBiFACE III SD card (default folder) |
+| `albireo-sd/`, `albireo-usb/` | The Albireo's SD card and USB stick (default folders) |
+| `cache/` | The C build's library cache and temporary files. You can delete it: the next build makes it again. |
 | `ls3eeprom.bin` | The LambdaSpeak 3's EEPROM |
 | `crash-<date>-<time>-<number>.txt` | A crash report (refer to [Troubleshooting and crash reports](Troubleshooting-and-Crash-Reports)) |
 

@@ -120,6 +120,9 @@ For example: `--mouse "w120;j5,60;j16,2;tDIR;kEnter;sshot.bmp"`. This is enough 
 | `--ide <folder>` | The Symbiface or X-MASS IDE drive's folder |
 | `--sf3-usb <folder>`, `--sf3-sd <folder>` | A SYMBiFACE III with this USB stick or SD card folder |
 | `--sf3-rombank <n>` | The SF3 SD card's ROM bank |
+| `--albireo <folder>` | An Albireo at `&FE80`, this folder its SD card (`-` for no card) |
+| `--albireo-usb <folder>` | Its USB port: a folder (a USB stick), `mouse` or `none` |
+| `--albireo2 <folder>`, `--albireo2-usb <folder>` | The same for a second Albireo at `&FE40` |
 | `--hd20 <file.img>` | A Dobbertin HD20 with this image |
 | `--serial <line>` | The RS232C card: `tcp:host:port`, `listen:port`, `com:COM3`, `loopback` |
 | `--gfx9000` | A GFX9000 |

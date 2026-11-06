@@ -6,6 +6,7 @@ Fit expansions in the **Expansions** menu or in **Window → Settings → Expans
 |---|---|
 | M4 Board (SD card, WiFi) | [M4 Board](M4-Board) |
 | Symbiface II, SYMBiFACE III, X-MASS | [SYMBiFACE II and III](SYMBiFACE-II-and-III) |
+| Albireo (CH376: SD card, USB) | [below](#albireo) |
 | GFX9000 (Yamaha V9990) and Video9000 | [GFX9000](GFX9000) |
 | Multiface II | [below](#multiface-ii) |
 | RS232C serial interface | [below](#rs232c-serial-interface) |
@@ -17,6 +18,18 @@ Fit expansions in the **Expansions** menu or in **Window → Settings → Expans
 | RAM boards | [Machines and ROMs](Machines-and-ROMs#ram) |
 | Expansion ROMs | [Machines and ROMs](Machines-and-ROMs#roms) |
 | Mouse interfaces, lightguns | [Keyboard, joysticks and mice](Keyboard-Joysticks-and-Mice) |
+
+## Albireo
+
+The Albireo board has a CH376 chip with an SD card and a USB port. You can fit two boards.
+
+- Fit them with **Expansions → Albireo (USB, SD)**, or in **Window → Settings → Expansions**.
+- **Albireo 1** is at `&FE80`. **Albireo 2** is at `&FE40` (the board with JP2/JP3 cut).
+- **SD card**: a folder on your PC. The CPC sees it as one FAT16 disc. What the CPC writes goes back into the folder. The default folder for board 1 is `albireo-sd` next to the program.
+- **USB port**: no device, a **USB stick** (a folder, as one FAT16 disc; default `albireo-usb`) or a **USB mouse** (your PC's mouse, for SymbOS and FutureOS).
+- **UniDOS** with its Albireo node finds the board at boot. Put UniDOS in a ROM slot below AMSDOS (7). SAVE and LOAD work on the card.
+- Only the Albireo 2.0 is emulated: no UART and no interrupt line. The software polls the chip.
+- On the command line: `--albireo <folder>` and `--albireo-usb <folder|mouse|none>` for board 1, `--albireo2` and `--albireo2-usb` for board 2 (refer to [Command line](Command-Line)).
 
 ## Multiface II
 

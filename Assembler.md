@@ -45,25 +45,19 @@ The syntax list sets RASM's compatibility mode:
 
 ### WinAPE syntax
 
-For source written for [WinAPE's assembler](https://www.winape.net/help/assembler_directives.html):
+For source written for [WinAPE's assembler](https://www.winape.net/help/assembler_directives.html), this setting
+gives RASM's Maxam expressions (`-m`) and no ampersand: `&` is a hex prefix (`&4000`), as well as `#` and `$`.
 
-- `&` is a hex prefix (`&4000`), as well as `#` and `$`. `%` is binary. Expressions work as in Maxam.
-- Data: `db`, `defb`, `byte`, `text`, `defm`, `dm`, `dw`, `defw`, `word`, `ds`, `defs` (with several `size,fill` regions), `rmem`, `str` (the last character with bit 7 set), `charset`, `align boundary,fill`.
-- Symbols: `label equ value`, `label defl value`, `let symbol=value`.
-- Conditions: `if`, `ifnot`, `ifdef`, `ifndef`, `elseif`, `else`, `endif`.
-- Loops and macros: `repeat n` ... `rend`, `while condition` ... `wend` (with `@` local labels), `macro name,param,...` ... `mend` or `endm`. Macro parameters are used by their names, as in WinAPE.
-- Source: `read "file"`, `incbin "file",offset,size`, `end` (the rest of the source is left out), `stop` (stops with an error), `nocode` and `code`, `list` and `nolist`.
-- Control: `org address,output`, `limit address`, `print`, `run address,breakpoint` (the second value becomes a debugger breakpoint), `brk` (makes RST &30 and sets a debugger breakpoint on it).
-- Relocation: `relocate_start`, `relocate_end`, `relocate_table`, and the symbols `relocate_count` and `relocate_size` after the table.
-- `break`, `case`, `switch` and `default` are labels, as in WinAPE.
-- `pause`, `title` and `dump` are accepted and do nothing (WinAPE does not implement them either).
-- `write`, `write direct` and `close` are accepted, but the code always goes into the machine's memory: no file is written, and a RAM bank or ROM setting is not used.
-- Not supported: `checksum` (it gives an error) and `memory()`.
+The built-in assembler is RASM as its author publishes it. RASM knows some of WinAPE's directives itself, in
+every syntax: `brk`, `list`, `nolist`, `let`, `charset`, and `relocate_start`, `relocate_end`, `relocate_table`.
+
+WinAPE directives that RASM does not know give an error. Examples: `byte`, `text`, `word`, `rmem`, `defl`,
+`end`, `write`, `write direct`, `save`, `close`, `checksum` and `memory()`. Change them to RASM's own
+directives (`db`, `dw`, `ds`, `=`), or assemble that source in WinAPE.
 
 ## Breakpoints from the source
 
 - **BRK labels**: labels named `BRK...`, `@BRK...` or `....BRK` become debugger breakpoints (as RASM's `-eb` option).
-- RASM's `BREAKPOINT` directive, and in WinAPE mode `brk` and `run address,breakpoint`, set breakpoints too.
 
 ## The editor
 

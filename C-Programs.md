@@ -41,9 +41,10 @@ The settings line shows if each tool was found.
 
 Open the project's `src/main.c`. The build follows the project's `cfg/*.mk` files:
 
-- **Asset steps** run first: images, Tiled maps, Arkos Tracker 3 music, packed data (zx0, zx1, zx7b) and `.bin` files. F9 runs only the steps whose outputs are older than their inputs. **Convert assets** runs all of them again.
+- **Asset steps** run first: images, Tiled maps, Arkos Tracker 3 music, packed data (zx0, zx1, zx7b, RLE-WB) and `.bin` files. Plus palettes (`CONVERT_PALETTE_PLUS`, `SET_PALETTE_PLUS`) and Plus hardware sprites (`SET_IMG_FORMAT spritehardware`) are made too. F9 runs only the steps whose outputs are older than their inputs. **Convert assets** runs all of them again.
 - The project's **disc and tape images** (DSK, CDT, FILE2SECTOR) are made as iDSK, cpc2cdt and RASM make them, and an **SNA** snapshot too.
-- All 58 example projects of CPCtelera's "next" branch build and run.
+- All 60 example projects of CPCtelera_next 1.04a build and run.
+- The library cache and the temporary files of the build are in the `cache` folder next to the program.
 
 ## Debugging C
 
