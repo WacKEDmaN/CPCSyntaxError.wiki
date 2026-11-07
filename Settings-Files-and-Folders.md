@@ -22,6 +22,7 @@ Because of this, put the Windows and Linux program in a folder that you can writ
 | `roms/` | The firmware and the ROMs (refer to [Installation and first start](Installation-and-First-Start)) |
 | `sounds/` | The drive and keyboard recordings (WAV files you can replace) |
 | `states/<program>/` | The quick save slots: a `.sna` file and a picture for each slot |
+| `machines/` | The machine profiles (`.cpcmachine` files, refer to [Machines and ROMs](Machines-and-ROMs#machine-profiles)) |
 | `recordings/` | The default folder for video and sound recordings |
 | `symide/` | The Symbiface IDE drive (default folder) |
 | `SF3SD/` | The SYMBiFACE III SD card (default folder) |

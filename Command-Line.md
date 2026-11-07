@@ -15,6 +15,7 @@ Windows note: `cpcse.exe` is a windowed program, so a Command Prompt does not wa
 | Option | What it does |
 |---|---|
 | `--roms <folder>` | Use another ROM folder |
+| `--machine <name or file>` | Start with a machine profile (refer to [Machines and ROMs](Machines-and-ROMs#machine-profiles)). A name is looked for in the `machines` folder. |
 | `--gdb[=port]` | Start the GDB server (default port 12000) |
 | `--api[=port]` | Start the command API (default port 6128) |
 | `--load <file>[@addr]` | Load a file once the firmware has started |

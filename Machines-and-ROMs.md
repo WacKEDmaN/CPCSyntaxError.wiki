@@ -74,6 +74,42 @@ The **ROMs** window (also **Machine → ROMs**) shows the firmware of the machin
 
 Some expansions bring their own ROMs (for example the M4 Board, or the SYMBiFACE III SD card ROM banks). Refer to [Expansions](Expansions).
 
+## Machine profiles
+
+A machine profile keeps a whole machine in a `.cpcmachine` file, so you can build it again with one click. Use **Machine → Machine profiles**.
+
+- **The list** shows your saved profiles. Click a profile to load it. The profile in use has a tick.
+- **Save this machine as a profile...** saves:
+  - the model, RAM, CRTC, Gate Array and Z80
+  - the keyboard region, the joystick and the monitor set
+  - the firmware ROMs that you chose and every expansion ROM slot
+  - every expansion with its settings and folders: M4, Multiface II, RS232C, SYMBiFACE II/III, mouse interface, IDE, both Albireo boards, HD20, light gun, GFX9000, OPL4, PlayCity, speech, the MP3 card and the DAC
+- **Save this machine with its media...** also saves the discs in drives A and B, the tape and the cartridge.
+- **Load a profile file...** loads a profile from another folder.
+- **Open the profiles folder** shows the `machines` folder in your file manager.
+
+When you load a profile:
+
+- The profile is the whole machine. An expansion that the profile does not name is removed. Then the machine restarts.
+- A folder that the profile does not name stays as it is.
+- A profile without media leaves the discs in the drives.
+- If a ROM or disc file is not found, the status line names it. The rest of the profile loads.
+
+You can also load a profile with **File → Open → Machine profile**, drop a `.cpcmachine` file on the window, or start with `--machine <name or file>` (refer to [Command line](Command-Line)).
+
+A profile is a text file with the same `key=value` lines as `cpcse.ini`. You can write or change one in a text editor. For example:
+
+```
+# CPCSyntaxError machine profile
+name=SymbOS 6128
+model=cpc6128
+ram=576
+symbiface=sf3
+m4=1
+m4folder=F:\CPC\M4
+xrom_6=F:\CPC\roms\symbos.rom
+```
+
 ## Reset, pause and speed
 
 - **Machine → Reset** (Ctrl+R) and the **Reset machine** button in the Machine window: power off and on.
