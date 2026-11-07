@@ -2,11 +2,14 @@
 
 ## Cartridges
 
-The 464 Plus, 6128 Plus and GX4000 take cartridges. Use the **Cartridge** window or **Media → Cartridge → Load cartridge (.cpr, .cro)...**, or drop the file on the window.
+The 464 Plus, 6128 Plus and GX4000 take cartridges. A classic CPC takes them too (below). Use the **Cartridge** window or **Media → Cartridge → Load cartridge (.cpr, .cro)...**, or drop the file on the window.
 
 - **CPR** is the usual cartridge image format. A raw cartridge image (`.bin`, whole 16 KB pages) also loads.
 - **Eject** takes the cartridge out: the machine starts without it (a Plus on its system cartridge).
-- On a classic CPC, a cartridge cannot be used: load it on a Plus or GX4000. A CRO group of CPC ROMs is the exception (below).
+- **On a classic CPC** (464, 664, 6128) a cartridge loads and the machine stays as it is: the same model, CRTC and expansions. The cartridge is mapped as on a Plus: page 0 is the lower ROM, and `&DFxx` selects the other pages. On a real CPC, an M4 Board loads cartridges the same way.
+  - Most cartridges run. A cartridge that unlocks the Plus ASIC (for example Sonic) needs a Plus or a GX4000.
+  - With no machine chosen, a cartridge starts a GX4000 (or a Plus when there is no GX4000).
+  - On the command line, `--model cpc6128 --cart <file>` runs the cartridge on a 6128. `--cart` with no `--model` starts a GX4000.
 
 ## CRO files
 

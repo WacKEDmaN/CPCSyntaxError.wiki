@@ -1,6 +1,6 @@
 # Debugger
 
-Open the debugger windows from the **Debug** menu or the **Window** menu: **Debugger** (the CPU), **Chips**, **Memory**, **Logic analyser**, **Profiler**, and **GFX9000** (refer to [GFX9000](GFX9000)).
+Open the debugger windows from the **Debug** menu or the **Window** menu: **Debugger** (the CPU), **Chips**, **Memory**, **Logic analyser**, **Expansion port**, **Profiler**, and **GFX9000** (refer to [GFX9000](GFX9000)).
 
 While a debugger window has the focus, the keys go to the debugger, not to the CPC.
 
@@ -107,6 +107,21 @@ From there, **Run** or a step replays the inputs as they came.
 - **Keep the newest sample at the right edge** follows the live signals.
 - The **trigger** stops the CPC on a VSYNC, HSYNC or INT edge, a mode change, or a PC value. It fires once: the CPC stops on that sample and the view goes to it.
 - It records only while the window is open.
+
+## The expansion port
+
+**Debug → Expansion port**: the CPC's 50-way expansion connector, and the boards on it.
+
+- **The pins**: the 50 pins, numbered as on the connector (odd pins on the left, even pins on the right). Each pin has a lamp that lights while its signal is active and then fades, so a short pulse (/NMI, /RESET, LPEN) can be seen. The colours group the signals: address, data, CPU control, memory map (ROMEN, ROMDIS, RAMRD, RAMDIS), sound and power.
+  - A15 to A0 and D7 to D0 show the last I/O cycle.
+  - ROMDIS lights while the Z80 runs a ROM from a board: an expansion ROM, the AMSDOS of a 464 (its DDI-1), the Multiface II, or a cartridge on a classic CPC.
+  - RAMDIS lights while the Multiface II is paged in.
+  - Put the mouse on a pin for what it does, how much of the last second it was active, and how often it switched on.
+- **Boards on the bus**: each fitted board, with a lamp that lights on an access, its reads and writes each second, the ports it decodes, and its last access. A board that decodes only some address bits shows a bit pattern, for example `1111 10xx xxx0 xxxx` (x: either value).
+- **Port clashes**: the ports that two fitted boards both answer, for example the SSA-1 and the Kempston mouse at `&FBEE`. A real bus has the same clash. In the emulator, only one of the two boards gets that cycle.
+- **I/O log**: the last 256 I/O cycles: the time, the PC, IN or OUT, the port, the value and the devices that answered. A cycle that two boards answer is red. **Log the boards' space only** shows `&F8xx` to `&FFxx` and the boards' ports; turn it off to log every I/O cycle.
+- **Stop on access**: choose boards (or CPC chips). The CPC stops, as at a breakpoint, on an I/O cycle that reaches one of them.
+- It samples only while the window is open.
 
 ## The profiler
 

@@ -26,7 +26,7 @@ The timeline keeps a snapshot of the machine every second, and every input since
 - In the debugger, **Back** (Shift+F7) goes one instruction back, **Frame back** one frame, **Run back** (Shift+F5) to the last breakpoint hit, and **Last write to** an address finds the instruction that last wrote it. Refer to [Debugger](Debugger).
 - The snapshots are exact: from one, with the same inputs, the machine runs the same, instruction for instruction. Running on from a point in the past replays the inputs as they came.
 - A reset, a change of the machine or its media, or an edit in the debugger starts the timeline again.
-- The M4, OPL4, IDE, serial and speech cards are not rewound, nor what was written to a disc.
+- The M4, OPL4, IDE, RS232C, speech, Albireo and HD20 cards are not rewound, nor what was written to a disc.
 
 ## Input movies
 

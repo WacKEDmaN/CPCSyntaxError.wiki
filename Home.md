@@ -33,7 +33,7 @@ This wiki tells you how to use each part of the program. The pages follow the or
 
 ## Tools
 
-- [Debugger](Debugger): CPU, breakpoints, watchpoints, back in time, chips, memory, logic analyser, profiler.
+- [Debugger](Debugger): CPU, breakpoints, watchpoints, back in time, chips, memory, logic analyser, expansion port, profiler.
 - [Assembler](Assembler): RASM, syntax modes (WinAPE too), programs in tabs, run to cursor.
 - [C programs](C-Programs): SDCC, CPCtelera, z88dk.
 - [BASIC window](BASIC-Window): list, edit and put back BASIC programs.
