@@ -76,7 +76,7 @@ cpcse --shot out.bmp --model cpc6128 --frames 200 --disk game.dsk --type "RUN\"G
 | Option | What it does |
 |---|---|
 | `--type <text>` | Typed after the machine starts. `\n` is Enter. |
-| `--keys <codes>` | Keys tapped, separated by commas (for example `Space`) |
+| `--keys <codes>` | Keys tapped, separated by commas (for example `Space`). `r<N>` runs N frames with no key. `Key*N` holds the key for N frames (`ArrowRight*200`). `Key!` presses the key and keeps it held, for the frames that `--seq` saves. |
 | `--f1at <n>` | Press F1 every n frames |
 | `--mouse <script>` | A mouse and keyboard script, run after the other steps (below) |
 | `--mouse-interface amx\|kempston\|multiplay-a\|multiplay-b` | A mouse interface |
