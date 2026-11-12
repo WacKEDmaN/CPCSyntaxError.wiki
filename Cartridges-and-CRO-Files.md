@@ -11,6 +11,34 @@ The 464 Plus, 6128 Plus and GX4000 take cartridges. A classic CPC takes them too
   - With no machine chosen, a cartridge starts a GX4000 (or a Plus when there is no GX4000).
   - On the command line, `--model cpc6128 --cart <file>` runs the cartridge on a 6128. `--cart` with no `--model` starts a GX4000.
 
+## PicoGX
+
+The [PicoGX](https://github.com/Neo2003/PicoGX) is a cartridge that loads other cartridges from a MicroSD card. It is in the **Cartridge** window, under the cartridge buttons.
+
+1. Click **Choose its SD card folder...** and choose a folder on your computer. That folder is the SD card.
+2. The list shows the folder as the PicoGX's menu does:
+   - A sub-folder shows only if it holds a cartridge somewhere inside it.
+   - The files are `.cpr`, `.bin`, `.cro` and `.dsk`.
+   - **(i)** marks a file that has a `.txt` file with the same name beside it. Click the file to see the text.
+3. Double-click a file, or click it and then **Launch**.
+
+Other buttons:
+
+- **Last:** launches the last file again (the PicoGX puts it at the top of its menu).
+- **AutoFlash:** shows when the card's `PicoGX.cfg` has `AutoFlash=<file>` in its `[Special]` section.
+
+What programs can use (the PicoGX's Programming.md):
+
+- **The save:** 16 KB per cartridge, read and written with the PicoGX's read, write and stop commands. It goes into `saves/<name>.SAV` on the card, and loads again when the cartridge is launched.
+- **Cartridges up to 1.5 MB:** a read of `&3FFC`-`&3FFF` in cartridge bank 0 chooses the 512 KB block.
+
+Limits:
+
+- The PicoGX's own menu program is not published, so the Cartridge window is the menu.
+- A `.dsk` file goes into drive A and the cartridge stays. This needs a machine with a disc drive (a 6128 Plus).
+
+Command line: `cpcse --picogx <folder> --picogx-launch <file>`.
+
 ## CRO files
 
 A CRO file ("Containers ROms", by Logon-System) holds **groups** of ROMs.

@@ -18,6 +18,7 @@ Windows note: `cpcse.exe` is a windowed program, so a Command Prompt does not wa
 | `--machine <name or file>` | Start with a machine profile (refer to [Machines and ROMs](Machines-and-ROMs#machine-profiles)). A name is looked for in the `machines` folder. |
 | `--gdb[=port]` | Start the GDB server (default port 12000) |
 | `--api[=port]` | Start the command API (default port 6128) |
+| `--mcp[=port]` | Start the MCP server for AI agents (default port 6129, `http://127.0.0.1:6129/mcp`) |
 | `--load <file>[@addr]` | Load a file once the firmware has started |
 | `--watch <file>[@addr]` | Load it, and again each time the file changes |
 | `--run entry` or `--run <addr>` | Start a loaded `.bin` |
@@ -67,6 +68,8 @@ cpcse --shot out.bmp --model cpc6128 --frames 200 --disk game.dsk --type "RUN\"G
 | `--record-tape <file.cdt>` | A blank tape with RECORD down; saved in that file at the end |
 | `--cart <file>` | A cartridge (`.cpr` or `.cro`) |
 | `--cro-group <n>` | The CRO group to run |
+| `--picogx <folder>` | The PicoGX's SD card folder |
+| `--picogx-launch <file>` | The file the PicoGX launches, relative to its SD card folder |
 | `--sna <file>` | Load a snapshot |
 | `--savesna <file>` | Save a snapshot at the end |
 | `--dumpram <file>` | Save the raw RAM at the end (no header) |
