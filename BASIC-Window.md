@@ -7,6 +7,7 @@
 **From the machine** lists the BASIC program in the machine's memory into the editor. BASIC must be at its Ready prompt.
 
 - This works for a program that was typed, and for a program that was LOADed from tape or disc (for example `TOOLKIT.BAS` on `toolkit.cdt`).
+- Real numbers show as BASIC's own LIST shows them (`6.4`, `0.3`, `1.23456789E+09`). A number that needs a 10th digit keeps it, so **To the machine** puts back the same bytes.
 - The **In memory** tab shows the program as BASIC holds it.
 
 ## Put the program into the machine
