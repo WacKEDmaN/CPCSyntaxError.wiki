@@ -15,6 +15,8 @@ The 464 Plus, 6128 Plus and GX4000 take cartridges. A classic CPC takes them too
 
 The [PicoGX](https://github.com/Neo2003/PicoGX) is a cartridge that loads other cartridges from a MicroSD card. It is in the **Cartridge** window, under the cartridge buttons.
 
+The PicoGX is off until you add it. Select **Use a PicoGX** to add it. Clear it to remove the PicoGX from the machine: if it is in the slot, the machine starts again without a cartridge.
+
 1. Click **Choose its SD card folder...** and choose a folder on your computer. That folder is the SD card.
 2. The list shows the folder as the PicoGX's menu does:
    - A sub-folder shows only if it holds a cartridge somewhere inside it.
@@ -27,14 +29,31 @@ Other buttons:
 - **Last:** launches the last file again (the PicoGX puts it at the top of its menu).
 - **AutoFlash:** shows when the card's `PicoGX.cfg` has `AutoFlash=<file>` in its `[Special]` section.
 
-What programs can use (the PicoGX's Programming.md):
+### The PicoGX's own menu
+
+The real PicoGX shows a menu on the CPC screen. That menu is inside the PicoGX firmware file (`.uf2`, from the [PicoGX releases](https://github.com/Neo2003/PicoGX/releases)). The emulator does not include it, but it can run it from your own copy:
+
+1. Click **Firmware (.uf2)...** and choose the firmware file.
+2. Click **Start the PicoGX menu**. The menu shows the SD card folder.
+
+In the menu (keyboard, or joystick on a GX4000):
+
+- **Up / Down:** choose a row. **Left / Right:** change the page.
+- **Enter (fire 1):** enter a folder, or launch a file.
+- **ESC or DEL (fire 2):** go back up a folder.
+- **P:** show the file's `.txt` information.
+
+Command line: `cpcse --picogx <folder> --picogx-menu <file.uf2>`.
+
+### What programs can use
+
+The PicoGX's Programming.md:
 
 - **The save:** 16 KB per cartridge, read and written with the PicoGX's read, write and stop commands. It goes into `saves/<name>.SAV` on the card, and loads again when the cartridge is launched.
 - **Cartridges up to 1.5 MB:** a read of `&3FFC`-`&3FFF` in cartridge bank 0 chooses the 512 KB block.
 
 Limits:
 
-- The PicoGX's own menu program is not published, so the Cartridge window is the menu.
 - A `.dsk` file goes into drive A and the cartridge stays. This needs a machine with a disc drive (a 6128 Plus).
 
 Command line: `cpcse --picogx <folder> --picogx-launch <file>`.

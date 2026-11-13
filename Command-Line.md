@@ -70,6 +70,8 @@ cpcse --shot out.bmp --model cpc6128 --frames 200 --disk game.dsk --type "RUN\"G
 | `--cro-group <n>` | The CRO group to run |
 | `--picogx <folder>` | The PicoGX's SD card folder |
 | `--picogx-launch <file>` | The file the PicoGX launches, relative to its SD card folder |
+| `--picogx-menu <file.uf2>` | The PicoGX's own menu, taken from this firmware file |
+| `--no-os-windows` | Keep windows and tooltips inside the main window (for a Linux desktop that flashes) |
 | `--sna <file>` | Load a snapshot |
 | `--savesna <file>` | Save a snapshot at the end |
 | `--dumpram <file>` | Save the raw RAM at the end (no header) |
