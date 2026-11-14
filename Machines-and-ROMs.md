@@ -97,6 +97,14 @@ When you load a profile:
 
 You can also load a profile with **File → Open → Machine profile**, drop a `.cpcmachine` file on the window, or start with `--machine <name or file>` (refer to [Command line](Command-Line)).
 
+**Folders.** A profile can name the folders of the M4, IDE, Albireo and SYMBiFACE III cards and the HD20 image. A program on the CPC can write to those folders, and change or delete the files in them. When a profile names folders that are not yours, a window shows them and asks:
+
+- **Keep my folders**: the profile loads, and your folders stay.
+- **Use the profile's folders**: use this only for a profile that you know.
+- **Cancel**: the profile does not load.
+
+On the command line, `--machine` keeps your folders. Add `--machine-folders` to use the folders of the profile.
+
 A profile is a text file with the same `key=value` lines as `cpcse.ini`. You can write or change one in a text editor. For example:
 
 ```

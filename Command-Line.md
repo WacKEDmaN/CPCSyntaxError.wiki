@@ -15,7 +15,8 @@ Windows note: `cpcse.exe` is a windowed program, so a Command Prompt does not wa
 | Option | What it does |
 |---|---|
 | `--roms <folder>` | Use another ROM folder |
-| `--machine <name or file>` | Start with a machine profile (refer to [Machines and ROMs](Machines-and-ROMs#machine-profiles)). A name is looked for in the `machines` folder. |
+| `--machine <name or file>` | Start with a machine profile (refer to [Machines and ROMs](Machines-and-ROMs#machine-profiles)). A name is looked for in the `machines` folder. Your folders for the cards stay. |
+| `--machine-folders` | With `--machine`: use the folders of the profile for the cards too |
 | `--gdb[=port]` | Start the GDB server (default port 12000) |
 | `--api[=port]` | Start the command API (default port 6128) |
 | `--mcp[=port]` | Start the MCP server for AI agents (default port 6129, `http://127.0.0.1:6129/mcp`) |
@@ -65,6 +66,7 @@ cpcse --shot out.bmp --model cpc6128 --frames 200 --disk game.dsk --type "RUN\"G
 | `--disk-writeback` | Write the program's disc writes into the image file |
 | `--tape <file>` | A tape in the deck (`.cdt`, `.tzx`, `.tap`, `.wav`); PLAY is down |
 | `--tape-fast <baud>\|instant\|off` | Fast loading speed, instant loading, or off. The decision for each block is printed at the end. |
+| `--disc-instant` | Instant disc loading on (refer to [Discs](Discs-and-the-DSK-Editor#fast-disc-loading)) |
 | `--record-tape <file.cdt>` | A blank tape with RECORD down; saved in that file at the end |
 | `--cart <file>` | A cartridge (`.cpr` or `.cro`) |
 | `--cro-group <n>` | The CRO group to run |

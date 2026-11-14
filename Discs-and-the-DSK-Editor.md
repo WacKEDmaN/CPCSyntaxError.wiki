@@ -38,6 +38,20 @@ In the headless mode (refer to [Command line](Command-Line)) writes are off unle
 - A program that is too slow for the bytes gets an overrun, as on a real CPC.
 - A 3-inch drive stops at track 42. An image with more tracks than that is in an 80-track drive (a 3.5-inch drive or a Gotek), so 80-track and double-size discs work.
 
+## Fast disc loading
+
+The **Discs** window and the **Media** menu have two settings. Both are off until you turn them on.
+
+- **Turbo**: while the disc drive works, the whole CPC runs faster. Set the speed with the slider (up to 20 times, or **unlimited**). When the program starts, it runs at normal speed again. Every loader works, protected loaders too. The status bar shows **DISC TURBO**.
+- **Instant loading**:
+  - The files and sectors that AMSDOS reads go into memory at once: `LOAD`, `RUN"`, `CAT`, `|CPM`, and loaders that use AMSDOS's sector command. There is no wait for the motor and no wait for a seek.
+  - Loaders that drive the disc controller themselves get each sector without a wait for the disc to turn. The bytes still come at the speed of a real drive, so the loader's read loop works as on a real CPC.
+  - Protected sectors (CRC errors, deleted data, weak sectors) keep the timing of the disc.
+  - It works with AMSDOS on the 464, 664, 6128 and the Plus, and with ParaDOS. Other DOS ROMs load at the normal speed: use **Turbo** for them.
+  - The Discs window shows how many files and sectors were loaded this way.
+
+Command line: `--disc-instant` (refer to [Command line](Command-Line)).
+
 ## Disc formats and DOS ROMs
 
 AMSDOS reads the DATA, SYSTEM and IBM formats. For bigger formats (for example 80-track, double-sided or ROMDOS formats), put a DOS such as ParaDOS in **ROM 7** in the **ROMs** window. Refer to [Machines and ROMs](Machines-and-ROMs).
