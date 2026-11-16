@@ -1,11 +1,13 @@
 # Keyboard shortcuts
 
-The keys go to the CPC. The exception is when a debugger, assembler or other tool window has the focus: then the keys go to that window.
+The keys go to the CPC. The exception is when a debugger, assembler or other tool window has the focus: then the keys go to that window. **Help → Keyboard shortcuts** shows these lists in the program.
 
 ## The machine
 
 | Key | Action |
 |---|---|
+| Ctrl+Shift+P | The command palette |
+| Ctrl+Shift+C | Copy the CPC's screen to the clipboard |
 | F11 | Full screen, or back (or double-click the picture). While the GFX9000 screen window has the focus, its own full screen. |
 | Ctrl+R | Reset |
 | Ctrl+P | Pause or run |
@@ -39,6 +41,21 @@ The keys go to the CPC. The exception is when a debugger, assembler or other too
 | Ctrl+F9 | Assemble (or build) and run |
 | Ctrl+F10 | Run to the cursor's line, past the breakpoints |
 | F10, F11, Shift+F11 | Step a C line over, into, out (for a `.c` program) |
+| Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z | Undo, redo |
+| Ctrl+F, Ctrl+H | Find, find and replace (also in the BASIC window) |
+| F3, Shift+F3 | The next match, the match before |
+| F12, Ctrl+click | Go to the definition of the name under the cursor |
+| Ctrl+/ | A comment on or off for the selected lines |
+| Tab, Shift+Tab | Move the selected lines in, out |
+
+## The graphics finder
+
+| Key | Action |
+|---|---|
+| Left button | Draw with the pen and the tool (Draw on), or select a tile |
+| Right button | Take the pen of a pixel; on a pen, change its ink |
+| Ctrl+Z, Ctrl+Y | Undo, redo a stroke, a shape, a fill, a paste or an import |
+| Mouse wheel | A row of tiles (Shift: a byte; Ctrl: the zoom) |
 
 ## CPC keys with no PC key in the same place
 

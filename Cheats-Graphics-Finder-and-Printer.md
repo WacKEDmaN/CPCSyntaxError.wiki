@@ -60,6 +60,19 @@ Click a tile to select it. Then:
 - **Save PNG...** saves it as a picture.
 - **Copy as DB** copies it as `db` lines for an assembler.
 - **Show in memory** shows its bytes in the Memory window.
+- **Copy tile** keeps its bytes; **Paste tile** puts them into the tile selected next (as much as fits).
+- **Import PNG...** puts a picture into the tile. Each pixel gets the pen whose ink is nearest; a clear pixel gets pen 0. One picture pixel is one CPC pixel, as **Save PNG...** writes them.
+
+### Drawing
+
+- The **Pens** strip shows the pens of the format, numbered, in the colours of the picture. Click one to draw with it.
+- **Right-click a pen** to change its ink: one of the 27 CPC colours, or red, green and blue (0 to 15) on a Plus. It changes the ink as a program does (`OUT &7F00`), so the program can set it again.
+- Switch **Draw** on, then choose the tool:
+  - **Pen**: draw where the mouse goes.
+  - **Line**, **Box**, **Filled box**: from where the button goes down to where it comes up. The shape shows while you drag.
+  - **Fill**: the pixels of one pen joined to the one clicked (up, down, left and right), in its tile.
+- A right-click on a pixel takes its pen.
+- **Ctrl+Z** and **Ctrl+Y** (or **Undo** and **Redo**) undo and redo each stroke, shape, fill, paste and import. A boot or a reset ends the history.
 
 ## Printer
 

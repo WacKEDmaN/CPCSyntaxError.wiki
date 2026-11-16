@@ -46,6 +46,22 @@ The Video, Audio, Input and Expansions menus have the same settings as the **Set
 
 **File → Recent files** lists the last 12 discs, tapes, cartridges and snapshots. **Clear the list** empties it.
 
+## Themes
+
+**Window → Settings → Colours and themes** sets the colours of the interface.
+
+- Every Dear ImGui colour (in groups: text, windows, frames, buttons, tabs and more) and the program's own colours (the accent, the debugger's PC line, good, bad, warning, information).
+- Five themes are included. The default is the look the program always had.
+- **Save as a theme file...** and **Load a theme file...** keep your own themes as `.cpctheme` files. **Undo the changes** goes back to the theme chosen.
+
+## The command palette
+
+**Ctrl+Shift+P** (or **Help → Command palette**) opens a box at the top. Type part of a command's name (the words in any order), choose with the Up and Down keys, and press Enter. It has the machine, the media, the snapshots and slots, the debugger, the assembler and every window.
+
+## Copy the screen
+
+**Ctrl+Shift+C** (or **File → Copy the screen to the clipboard**) puts the CPC's picture on the clipboard. On Windows it is a picture; on other systems a PNG is saved and its path is put on the clipboard.
+
 ## Pause, reset and speed
 
 - **Machine → Pause** (Ctrl+P) stops or starts the machine.

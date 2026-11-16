@@ -33,6 +33,7 @@ The machine's clock, counted from a zero that you set:
 
 - **Zero** counts from 0 from here. The machine's own clock runs on; only the count shown starts again.
 - **T/NOP** shows T-states, or NOPs (4 T-states, one microsecond each, as CPC programmers count).
+- While the count is 22000 NOPs or less, a line shows the difference to **19968 NOPs** (one frame of a CPC): `+` when the count is less than a frame, `-` when it is more.
 
 ### The disassembly
 
@@ -42,6 +43,7 @@ The machine's clock, counted from a zero that you set:
 - Click in the gutter of a line to set or remove a breakpoint.
 - The right-click menu of a line: **Toggle breakpoint**, **Run to here**, **Set PC here**, **Show in memory**.
 - With the profiler recording, each line shows its share of the time as a bar.
+- **Export .asm...** saves a range of memory as RASM source. Give the first and the last address. Each jump and call target gets a label (the name from the symbols when there is one). The export is assembled again with RASM: what does not give back the same bytes is written as `db`, so the file always assembles to the same bytes.
 
 ### Breakpoints
 
@@ -78,7 +80,7 @@ Live views of each chip, as tabs:
 | Gate Array | The mode, the inks (pens 0 to 15 and the border, as hardware colour numbers), the ROM and RAM configuration, the interrupt counter |
 | Monitor | The monitor set, the horizontal flywheel and the vertical lock, the output pins |
 | Plus ASIC | The palette, the sprites, the DMA sound channels, the raster interrupt, the split screen, the soft scroll |
-| PSG | The AY's 16 registers, as notes and volumes |
+| PSG | The AY's 16 registers, as notes and volumes. A scope for each channel, and **Mute A**, **Mute B**, **Mute C** (the sound only: the chip does not change) |
 | PPI | Port A, port B (reads), port C (writes), the control |
 | Keyboard | The 10 x 8 key matrix, as the CPC sees it |
 | Disc | The disc controller's state and the drives |
@@ -88,6 +90,17 @@ Live views of each chip, as tabs:
 
 - **Hex**: a hex editor. Choose the view: **CPU view** (as the Z80 sees it, with the ROMs), **physical RAM** (all the banks), or the **ASIC page** of a Plus. Type an address or a label to go there. Click a byte to change it. The right-click menu has **Watch writes here**, **Watch reads here** and **Show in disassembly**.
 - **Map**: one pixel for each byte of a 64K bank. While the window is open, it tags every memory access of the Z80: opcode fetch, operand, read or write, each in its own colour. Code that was also written (self-modifying code, or code loaded while recording) has its own colour. **Clear** starts again. An option shows only what was touched since the last frame. Click a pixel to show it in the hex view; double-click to show it in the disassembly.
+
+- **Search**: find bytes (in hex, `??` is any byte), text (with **Any case**) or a 16-bit word. Search the Z80's 64K or all the RAM. Up to 1000 results; a click shows one in the hex view.
+
+## Watches
+
+**Window → Watches**: a list of addresses and their values, live.
+
+- Type an address (`&C000`, `#C000`, `$C000`, `0xC000`, `C000h` or a decimal number) or a label, with an offset if you want (`table+2`, `buffer-&10`). Choose **byte** or **word**, then **Add**.
+- A value that changed shows in another colour for a second.
+- Click a value, type a new one and press Enter to write it into memory.
+- The watches are kept in `cpcse.ini`.
 
 ## Back in time
 

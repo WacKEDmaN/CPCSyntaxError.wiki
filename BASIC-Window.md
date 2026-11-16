@@ -21,6 +21,12 @@
 ## Files
 
 - **New**, **Open...**, **Save...**: BASIC programs as text files.
+- **Open...** also opens the files BASIC saves: tokenized, with or without an AMSDOS header, also protected programs (`SAVE"name",P`). They open as their listing; **Save...** writes text.
+- Drag a `.bas` file onto the window to open it.
+
+## Find and replace
+
+**Ctrl+F** opens the find bar, **Ctrl+H** the replace box too. **Enter** or **F3** finds the next match, **Shift+F3** the match before. **Replace all** changes every match; **Undo the replace** gives back the text as it was before the last replace.
 - **File → Open → BASIC program (text)...** also opens one.
 
 ## Which BASIC
