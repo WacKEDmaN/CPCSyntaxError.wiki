@@ -29,6 +29,13 @@ The assembler window (**Tools → Assembler**) uses [RASM](https://github.com/Ed
 - The summary line shows the start, the length and the run address.
 - The **symbols** list shows the labels and their values. Type in the filter to find one.
 
+## Which RASM
+
+The button **RASM: built-in** (beside the syntax list) chooses the RASM that assembles:
+
+- **Built-in**: the RASM in the program (3.3.5 in CPCSyntaxError 0.20.0).
+- **A separate rasm program**: a `rasm` executable that you download from RASM's GitHub. It assembles as on the command line: it reads INCLUDE and INCBIN from the main file's folder, and its new directives work at once. A new RASM then needs no new version of CPCSyntaxError. Only the editor's colours for brand-new words wait for a new version.
+
 ## Syntax
 
 The syntax list sets RASM's compatibility mode:

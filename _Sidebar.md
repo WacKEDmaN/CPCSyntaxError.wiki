@@ -1,5 +1,8 @@
 **[Home](Home)**
 
+**New in 0.20.0**
+- [Ultraboost preview](Ultraboost-Preview)
+
 **Start**
 - [Installation and first start](Installation-and-First-Start)
 - [The interface](The-Interface)
@@ -22,6 +25,7 @@
 - [M4 Board](M4-Board)
 - [SYMBiFACE II and III](SYMBiFACE-II-and-III)
 - [GFX9000](GFX9000)
+- [Ultraboost preview](Ultraboost-Preview)
 
 **Tools**
 - [Debugger](Debugger)

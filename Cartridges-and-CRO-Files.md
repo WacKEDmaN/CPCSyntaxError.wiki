@@ -66,12 +66,35 @@ A CRO file ("Containers ROms", by Logon-System) holds **groups** of ROMs.
 - A group of **low**, **high** and **Multiface II** ROMs is a ROM set for a classic CPC: it starts the CPC with that OS, those upper ROMs in their slots, and that Multiface II ROM, until the next start or eject.
 - Each group has an **address mask** (GMSK): the cartridge address is ANDed with it. A 64K cartridge with mask &FFFF repeats through the 512K, as its ROM chip does. A page with no ROM reads 0.
 
+- A group can hold cartridge pages and expansion ROMs together.
+- With the **virtual 256-page ROM board** (Media → Cartridge → CRO loading options, or `--cro-wide-rom`), one group can hold up to 4 MB.
+
 ### Choose the group
 
-- When a CRO with more than one group loads, a box asks which group to run. **Keep the one running** keeps the group the CRO started with (the group with number 0, or the first group).
+- The first group in the file starts.
 - **Media → Cartridge → CRO group** changes the group of the CRO in the machine.
+- A program can change the group itself: it reads `&133C`, then `&25C4` (with no other cartridge read between them), then the command address: `&0010` selects a group (the low byte of the next read address is the group number), `&0011` asks for the group (the next two reads give the group and the status: 0 OK, 1 no such group, 2 no CRO). This works in the cartridge slot and on a PicoGX. A snapshot keeps the group.
+- **Media → Cartridge → CRO loading options**: select the machine automatically, ask first, or keep the machine; ignore the group's machine hint (GTGT).
 - In the **CRO editor**, the **In the machine** list shows the groups of the CRO in the machine. Click one to run it.
 - On the command line, `--cro-group <n>` chooses the group.
+
+## XPR files
+
+An XPR file is an extended CPR (as RASM writes it with `BUILDCPR EXTENDED`): up to 256 banks of 16 KB (4 MB) in 8 blocks of 512 KB.
+
+- In the cartridge slot: the whole range. A program changes the block with a read of cartridge bank 0 at `&3FFF` (block 0) down to `&3FF8` (block 7). After a reset, the first block. A snapshot keeps the block.
+- On a PicoGX (firmware 1.2.2): up to 1.5 MB, as the real card.
+
+## CRO is better than XPR
+
+For a new cartridge of more than 512 KB, use **CRO**, not XPR:
+
+- The XPR switch is not protected. A program that reads one of the 8 bytes at `&3FF8-&3FFF` of bank 0 as data (a table, a checksum, a copy) changes all its ROMs at once. A CRO group changes only after the contact sequence, which no program reads by accident.
+- CRO is documented (its specification and an integration guide for emulators). XPR is not.
+- A CRO keeps group numbers, labels, masks, ROM types and a machine hint. An XPR keeps only a list of banks.
+- CRO groups can be any size.
+
+The package has the full text: `docs/cartridge-formats.md`.
 
 ## The CRO editor
 
