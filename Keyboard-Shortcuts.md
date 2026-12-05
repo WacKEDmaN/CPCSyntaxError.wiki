@@ -1,6 +1,10 @@
 # Keyboard shortcuts
 
-The keys go to the CPC. The exception is when a debugger, assembler or other tool window has the focus: then the keys go to that window. **Help → Keyboard shortcuts** shows these lists in the program.
+The keys go to the CPC. The exceptions: a shortcut's key, and all keys while a debugger, assembler or other tool window has the focus. **Help → Keyboard shortcuts** shows these lists in the program.
+
+## Change the keys
+
+**Help → Keyboard shortcuts → Change the keys**: a table of the built-in keys (Reset, Run or pause, the steps, rewind, zero the T / NOP count, the command palette, copy the screen) and every command of the command palette. Click **Set** and press the key, with Ctrl, Shift or Alt if you want them (Esc: no change). **Clear** takes the key away; **Default** gives back the first one. A key that a command has does not go to the CPC. The keys are saved in `cpcse.ini`.
 
 ## The machine
 
@@ -26,7 +30,7 @@ The keys go to the CPC. The exception is when a debugger, assembler or other too
 
 | Key | Action |
 |---|---|
-| F5 | Run or pause (in a debugger window, or when paused) |
+| F5 | Run or pause, everywhere (in full screen and from a text box too). If a program needs the CPC's f5 key, give "Run or pause" another key. |
 | F7 | Step into |
 | F8 | Step over |
 | Shift+F8 | Step out |

@@ -42,13 +42,17 @@ The syntax list sets RASM's compatibility mode:
 
 | Mode | What it is |
 |---|---|
-| RASM | RASM's own syntax |
-| Maxam (-m) | Maxam's left-to-right expressions |
+| RASM | RASM's own syntax, with `&` as the hex prefix (`-amper`) |
+| Maxam (-m) | Maxam's left-to-right expressions, with `&` as the hex prefix (`-amper`) |
 | AS80 (-ass) | AS80 syntax |
 | UZ80 (-uz) | UZ80 syntax |
 | DAMS (-dams) | DAMS syntax |
 | Pasmo (-pasmo) | Pasmo syntax |
 | WinAPE | WinAPE's assembler (below) |
+
+In the RASM, Maxam and WinAPE modes, `&` is a hex prefix, as on the CPC (`org &4000`, `call &bb5a`).
+`#` and `$` are hex prefixes too. Write AND in an expression as `and` (`ld a,&f0 and &3c`): `&` is not AND
+in these modes.
 
 ### WinAPE syntax
 
@@ -70,10 +74,11 @@ directives (`db`, `dw`, `ds`, `=`), or assemble that source in WinAPE.
 
 - **Syntax colouring**: **Colours...** switches it on or off, and sets a colour for each kind of word (text, mnemonic, register, directive, number, string, comment, label, symbol).
 - The gutter shows the line numbers and the errors.
+- **Text size**: Ctrl + mouse wheel over the editor makes the text larger or smaller; Ctrl+0 gives the normal size. The assembler and the C window each keep their own size.
 - **Mouse-over**: after a build, put the mouse on a label to see its address and what memory holds there. Put it on a register to see its value.
 - The **right-click menu** has **Run to here** for the line under the mouse, **Go to definition**, **Find...**, **Replace...**, the comment switch and the line moves.
 - **Undo and redo**: Ctrl+Z, and Ctrl+Y or Ctrl+Shift+Z, or the toolbar's **Undo** and **Redo**. Each tab keeps its own history, also when the editor loses the focus (after F9, for example). Typing in one run is one step; a paste, a cut, a replace or a comment is one step each.
-- **NOPs** (a toolbar switch): a column beside the line numbers shows each line's cost in NOPs (one NOP is one microsecond). A line with several instructions (`ld a,1 : out (c),a`) shows their sum. `min/max` means a condition or a repeat decides. Put the mouse on a cost to see each instruction's cost. The costs were measured on the emulated CPC.
+- **NOPs** (a toolbar switch): a column beside the line numbers shows each line's cost in NOPs (one NOP is one microsecond). A line with several instructions (`ld a,1 : out (c),a`) shows their sum. A condition shows taken / not taken, the larger first (DJNZ `4/3`); a repeat shows a repeat / the last turn. Put the mouse on a cost to see each instruction's cost. The costs were measured on the emulated CPC.
 - **Drag and drop**: drag a `.asm`, `.c` or `.bas` file onto the window to open it.
 
 ### Find and replace

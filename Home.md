@@ -4,6 +4,8 @@ CPCSyntaxError is an emulator of the Amstrad CPC 464, 664 and 6128, the 464 Plus
 
 This wiki tells you how to use each part of the program. The pages follow the order of the menus.
 
+> **New in 0.21.0: debugging for every expansion.** The **Devices** tab of the Expansion port window, every ROM and RAM bank in the Memory window, your own keys, and `&` as hex in the assembler. Read [Debugger](Debugger#the-devices-tab) and [Keyboard shortcuts](Keyboard-Shortcuts#change-the-keys). The logo has the **SHAKER seal of approval**.
+
 > **New in 0.20.0: a preview of the Ultraboost card.** The Ultraboost is a CPC expansion card on an RP2350B that is not built yet. CPCSyntaxError runs the card's own firmware code, so you can write programs for it now. Read [Ultraboost preview](Ultraboost-Preview).
 
 ## Start here

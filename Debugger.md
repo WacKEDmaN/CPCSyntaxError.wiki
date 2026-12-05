@@ -88,7 +88,13 @@ Live views of each chip, as tabs:
 
 ## The Memory window
 
-- **Hex**: a hex editor. Choose the view: **CPU view** (as the Z80 sees it, with the ROMs), **physical RAM** (all the banks), or the **ASIC page** of a Plus. Type an address or a label to go there. Click a byte to change it. The right-click menu has **Watch writes here**, **Watch reads here** and **Show in disassembly**.
+- **Hex**: a hex editor. Choose the view:
+  - **CPU view**: the 64K as the Z80 sees it, with the ROMs.
+  - **Physical RAM**: all the RAM, mapped or not. A list gives each 16K bank with the `&7Fxx` value that maps it (`&7FC4` to `&7FC7` and their pages; a 4 MB board's segments are in the port's high byte, `&7F` down to `&78`) and where the Z80 sees it now.
+  - The **ASIC page** of a Plus.
+  - The **lower ROM**, any **upper ROM** (by its number) or any **cartridge page**: read only.
+
+  Type an address or a label to go there. Double-click a byte to change it in hex, or click a character in the text column and type text. The right-click menu has **Watch writes here**, **Watch reads here** and **Show in disassembly**.
 - **Map**: one pixel for each byte of a 64K bank. While the window is open, it tags every memory access of the Z80: opcode fetch, operand, read or write, each in its own colour. Code that was also written (self-modifying code, or code loaded while recording) has its own colour. **Clear** starts again. An option shows only what was touched since the last frame. Click a pixel to show it in the hex view; double-click to show it in the disassembly.
 
 - **Search**: find bytes (in hex, `??` is any byte), text (with **Any case**) or a 16-bit word. Search the Z80's 64K or all the RAM. Up to 1000 results; a click shows one in the hex view.
@@ -135,6 +141,17 @@ From there, **Run** or a step replays the inputs as they came.
 - **I/O log**: the last 256 I/O cycles: the time, the PC, IN or OUT, the port, the value and the devices that answered. A cycle that two boards answer is red. **Log the boards' space only** shows `&F8xx` to `&FFxx` and the boards' ports; turn it off to log every I/O cycle.
 - **Stop on access**: choose boards (or CPC chips). The CPC stops, as at a breakpoint, on an I/O cycle that reaches one of them.
 - It samples only while the window is open.
+
+### The Devices tab
+
+The **Devices** tab has a button for each fitted expansion: the M4 Board, the GFX9000, the Ultraboost, the OPL4, the PlayCity, the RS232C, the speech boards (SSA-1, dk'tronics, LambdaSpeak 3), the SYMBiFACE II clock and mouse, the SYMBiFACE III, the IDE, the Albireo (its CH376 and its serial link), the HD20, the Kempston and MultiPlay mice, the Multiface II, the printer port and the PicoGX. For the device chosen, it shows the device as it is now:
+
+- **Registers**: each register and its value, for example the CTC channels of the PlayCity, the task file of the IDE, the UART of the Albireo, the R# registers of a V9990.
+- **Ports**: each port of the device and what it does, and for the Ultraboost the value each port reads now.
+- **Pointers and counters**: the command being sent and the response of the M4, the open files, the transfer of the CH376, the VRAM addresses, the queue of the speech board.
+- **Memories**: below, in a hex view. Choose the memory: RAM, ROM, buffers, VRAM, sector buffers, open files. The device's pointer into it is marked. Double-click a byte of RAM to change it: the device sees the change at once. A ROM is read only.
+
+The tab only reads the devices: it never reads a port (a read can change a device).
 
 ## The profiler
 
