@@ -34,8 +34,9 @@ fitted.
 
 ## The HDMI output
 
-- At power-on and after each reset, the HDMI output shows the card's V9990, as a real V9990 does:
-  black until a program turns the V9990's display on.
+- At power-on and after each reset, the HDMI output shows the card's start-up screen (its logo and
+  mascot). The first V9990 write or coprocessor command from the CPC ends it: from then on the
+  output shows the card's V9990, as a real V9990 does (black until a program turns its display on).
 - `|SCREEN,1` shows the CPC's own screen on the HDMI output (the card rebuilds it from what it sees
   on the bus). `|SCREEN,0` shows the V9990 again.
 - With no GFX9000 fitted, the HDMI output is the **video monitor**, with all the settings of the
@@ -56,9 +57,10 @@ the card with its own bench. A command starts when the card would start it, so t
 fills (the STATUS bits QFULL and HIGH) as on the card. `CPCSE_ULTRABOOST_FAST=1` in the
 environment gives an instant card.
 
-## The test and demo disc
+## The test and demo discs
 
-`examples/ultraboost/ultraboost.dsk` is in each package. `RUN"DISC"` gives a menu of the tests,
+`examples/ultraboost/ultraboost.dsk` and `examples/ultraboost/speedway.dsk` are in each package.
+`speedway.dsk` has SPEEDWAY (`RUN"SPEEDWAY"`), a race on three tracks. On `ultraboost.dsk`: `RUN"DISC"` gives a menu of the tests,
 demos and games (BASIC and machine code). The machine code sources, `ub.inc` (the card's ports and
 commands for your own programs) and the source of the card's ROM are in `examples/ultraboost`.
 
