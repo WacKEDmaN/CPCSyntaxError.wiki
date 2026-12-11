@@ -4,6 +4,8 @@ CPCSyntaxError is an emulator of the Amstrad CPC 464, 664 and 6128, the 464 Plus
 
 This wiki tells you how to use each part of the program. The pages follow the order of the menus.
 
+> **New in 0.23.0:** the Albireo's USB mouse takes your PC's mouse (for SymbOS, put it in [Albireo 1](Expansions#albireo)), and recording to an [animated GIF](Recording#video-format).
+
 > **New in 0.22.0:** the Ultraboost preview runs the card's new firmware and has new programs (DARK BASE, SPEEDWAY). Read [Ultraboost preview](Ultraboost-Preview).
 
 > **New in 0.21.0: debugging for every expansion.** The **Devices** tab of the Expansion port window, every ROM and RAM bank in the Memory window, your own keys, and `&` as hex in the assembler. Read [Debugger](Debugger#the-devices-tab) and [Keyboard shortcuts](Keyboard-Shortcuts#change-the-keys). The logo has the **SHAKER seal of approval**.

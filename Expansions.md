@@ -26,7 +26,8 @@ The Albireo board has a CH376 chip with an SD card and a USB port. You can fit t
 - Fit them with **Expansions → Albireo (USB, SD)**, or in **Window → Settings → Expansions**.
 - **Albireo 1** is at `&FE80`. **Albireo 2** is at `&FE40` (the board with JP2/JP3 cut).
 - **SD card**: a folder on your PC. The CPC sees it as one FAT16 disc. What the CPC writes goes back into the folder. The default folder for board 1 is `albireo-sd` next to the program.
-- **USB port**: no device, a **USB stick** (a folder, as one FAT16 disc; default `albireo-usb`) or a **USB mouse** (your PC's mouse, for SymbOS and FutureOS).
+- **USB port**: no device, a **USB stick** (a folder, as one FAT16 disc; default `albireo-usb`) or a **USB mouse** (your PC's mouse, for SymbOS and FutureOS). Click the picture to use the mouse; F12 or the middle button releases it.
+- **SymbOS** (the 4.0 preview) reads a mouse only on **Albireo 1** (`&FE80`), so put the USB mouse there. With an Albireo at `&FE80`, SymbOS takes that board for its mouse also when no mouse is in its USB port; a SYMBiFACE II's PS/2 mouse then does not move.
 - **UniDOS** with its Albireo node finds the board at boot. Put UniDOS in a ROM slot below AMSDOS (7). SAVE and LOAD work on the card.
 - An Albireo 2.0 has no interrupt line: the software polls the chip.
 

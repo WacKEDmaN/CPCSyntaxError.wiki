@@ -150,8 +150,10 @@ For example: `--mouse "w120;j5,60;j16,2;tDIR;kEnter;sshot.bmp"`. This is enough 
 | Option | What it does |
 |---|---|
 | `--wav <file>` | The sound of the whole run |
-| `--record <file>` | The whole run: `.avi`, `.mp4` or `.wav` |
-| `--record-format mjpeg\|h264` | The video format (`h264` needs ffmpeg) |
+| `--record <file>` | The whole run: `.avi`, `.mp4`, `.gif` or `.wav` |
+| `--gif <file>` | An animated GIF at the end of the run, with or without `--shot` |
+| `--gif-frames <n>`, `--gif-step <n>` | Its length in CPC frames (100), and one frame of each n (1) |
+| `--record-format mjpeg\|h264\|gif` | The video format (`h264` needs ffmpeg) |
 | `--record-source shown\|cpc\|gfx\|both` | Which picture |
 
 ### C builds
