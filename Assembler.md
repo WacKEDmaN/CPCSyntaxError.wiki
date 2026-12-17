@@ -27,7 +27,7 @@ The assembler window (**Tools → Assembler**) uses [RASM](https://github.com/Ed
 - The ROMs over the program's memory are paged out before it runs.
 - The **messages** list shows the errors and warnings. Click one to go to its line (in its file's tab). The gutter marks the lines with errors.
 - The summary line shows the start, the length and the run address.
-- The **symbols** list shows the labels and their values. Type in the filter to find one.
+- The **symbols** list shows the names and their values. Type in the filter to find one. The **Kind** column shows label, local (a local label), EQU, variable (a name set with `=`) or RASM (RASM's own names, PI and ASSEMBLER_RASM). RASM's own names do not go to the debugger.
 
 ## Which RASM
 

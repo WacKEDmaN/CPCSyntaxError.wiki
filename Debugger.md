@@ -94,7 +94,7 @@ Live views of each chip, as tabs:
   - The **ASIC page** of a Plus.
   - The **lower ROM**, any **upper ROM** (by its number) or any **cartridge page**: read only.
 
-  Type an address or a label to go there. Double-click a byte to change it in hex, or click a character in the text column and type text. The right-click menu has **Watch writes here**, **Watch reads here** and **Show in disassembly**.
+  Type an address or a label in the box to go there. The box is in hex: plain digits are hex (`4000` goes to `&4000`), and `&`, `#`, `$` and `0x` work too. A label with the same name comes first. The box shows the address of the selected byte. Double-click a byte to change it in hex, or click a character in the text column and type text. The right-click menu has **Watch writes here**, **Watch reads here** and **Show in disassembly**.
 - **Map**: one pixel for each byte of a 64K bank. While the window is open, it tags every memory access of the Z80: opcode fetch, operand, read or write, each in its own colour. Code that was also written (self-modifying code, or code loaded while recording) has its own colour. **Clear** starts again. An option shows only what was touched since the last frame. Click a pixel to show it in the hex view; double-click to show it in the disassembly.
 
 - **Search**: find bytes (in hex, `??` is any byte), text (with **Any case**) or a 16-bit word. Search the Z80's 64K or all the RAM. Up to 1000 results; a click shows one in the hex view.

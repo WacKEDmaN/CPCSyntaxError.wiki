@@ -7,6 +7,7 @@
 - A window that you open for the first time docks with its group: the debugger windows to the right of the screen, the tools below it.
 - **Window → Reset layout** puts back the default layout.
 - **Window → Interface size** makes the text and controls larger or smaller (90% to 200%).
+- A **right-click on a slider** sets the slider back to its default value (all sliders except the ink colour sliders of the Graphics Finder).
 - **Window → Status bar** shows or hides the status bar. The status bar shows the last message (for example "Loaded game.dsk"), the speed and the frame rate.
 
 ## The menus
@@ -41,6 +42,9 @@ The Video, Audio, Input and Expansions menus have the same settings as the **Set
 - It remembers the last folder for each type of file.
 - File names with accents, CJK characters and emoji open (Windows 10 version 1903 or later).
 - You can also drop a file on the main window. The program loads it by its extension: `.dsk`, `.edsk`, `.hfe`, `.ipf` (disc), `.cdt`, `.tzx`, `.tap`, `.wav` (tape), `.cpr`, `.cro` (cartridge), `.sna` (snapshot).
+- You can also drop a **.zip** or **.rar** file. The program loads the first disc, cartridge, snapshot or tape in the archive. It unpacks that file into the `unzipped` folder beside the program. It unpacks the file again only when the archive is newer, so what the CPC wrote to a disc stays. Encrypted and multi-volume RAR archives are refused.
+- After a drop, the keyboard goes to the CPC screen, so you can type at once. A double-click that takes you out of full screen does the same.
+- The program keeps the last disc that you dropped. At the next start, it puts that disc back in drive A (when drive A is empty), or in the DSK editor when you dropped it there.
 
 ## Recent files
 

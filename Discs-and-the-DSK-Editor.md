@@ -6,7 +6,7 @@ The CPC 664, 6128 and Plus have a disc controller (the NEC uPD765A) and two driv
 
 Use the **Discs** window or **Media → Drive A / Drive B**:
 
-- **Insert...** puts a disc image in the drive. You can also drop the file on the window (it goes into drive A).
+- **Insert...** puts a disc image in the drive. You can also drop the file on the window (it goes into drive A). Drop it on the DSK editor window to open it in the editor. A disc in a `.zip` or `.rar` file works too.
 - **Eject** takes it out.
 - **Edit** (or **Open in the DSK editor**) opens the disc in the drive in the DSK editor, while the CPC uses it.
 
