@@ -23,7 +23,7 @@ You can choose other keys. **Input → Joysticks and buttons...** opens the sett
 - A key is on one line only. A key that you take off the joystick is a normal CPC key again.
 - The function keys, Esc and the keys that are shortcuts of the program cannot be joystick keys.
 - If Ctrl is a fire button, Ctrl with a letter can still be a shortcut (Ctrl+R resets the machine). Do not use such a letter for a direction.
-- The keys are for CPC joystick 1. An [input movie](Machines-and-ROMs) needs the same keys when you play it.
+- The keys are for CPC joystick 1. An [input movie](Snapshots-Save-Slots-and-Timeline#input-movies) needs the same keys when you play it.
 
 ## The on-screen CPC keyboard
 
