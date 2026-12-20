@@ -17,6 +17,14 @@ Choose **UK**, **French** or **Spanish**. This is the CPC's own keyboard (its le
 
 With **Arrow keys as joystick** on, the cursor keys are the joystick, and Ctrl and Alt are its fire buttons. Switch it off to use the cursor keys, CONTROL and COPY as the CPC's own keys.
 
+You can choose other keys. **Input → Joysticks and buttons...** opens the settings, and the table is under **Arrow keys as joystick** (the name is **Keys as joystick** when you use your own keys):
+
+- **Set**, then press a key: that key replaces the keys of the line. **Add** gives the line one more key. **Clear** removes its keys. **Defaults** puts back the arrow keys, Ctrl and Alt. Esc stops the wait for a key.
+- A key is on one line only. A key that you take off the joystick is a normal CPC key again.
+- The function keys, Esc and the keys that are shortcuts of the program cannot be joystick keys.
+- If Ctrl is a fire button, Ctrl with a letter can still be a shortcut (Ctrl+R resets the machine). Do not use such a letter for a direction.
+- The keys are for CPC joystick 1. An [input movie](Machines-and-ROMs) needs the same keys when you play it.
+
 ## The on-screen CPC keyboard
 
 **Input → On-screen CPC keyboard** (or **Window → CPC keyboard**) shows the keyboard of the 464, 664, 6128 or Plus, drawn from photographs of the real machines, with UK, French or Spanish legends.
@@ -48,9 +56,18 @@ With **Arrow keys as joystick** on, the cursor keys are the joystick, and Ctrl a
 - Click the picture to give the PC mouse to the CPC mouse. **F12** or the middle mouse button gives it back.
 - The mouse interfaces are off while a Symbiface II or III is fitted, because the Symbiface has its own PS/2 mouse (refer to [SYMBiFACE II and III](SYMBiFACE-II-and-III)).
 
-## Lightguns
+## Lightguns and light pen
 
-**Input → Lightgun**: **Trojan Light Phazer**, **Gunstick** or **West Phaser**.
+**Input → Lightgun and light pen**: **Trojan Light Phazer**, **Gunstick**, **West Phaser** or **Light pen**.
 
-- Aim with the PC mouse over the picture. The left button is the trigger.
+Choose the gun that the game needs. A game does not see a different gun, or it thinks that the trigger is a joystick's fire button.
+
+| Choice | How it works | Examples |
+|---|---|---|
+| Trojan Light Phazer | The CRTC's light pen input gives the position | Operation Wolf |
+| Gunstick | The joystick port shows if the picture is bright at the aim | |
+| West Phaser | The joystick port shows when the beam passes the aim | Crazy Shot |
+| Light pen | The CRTC's light pen input (R16 and R17), as the dk'tronics pen. The joystick port stays free | Programs that read R16 and R17 |
+
+- Aim with the PC mouse over the picture. The left button is the trigger. For the light pen, hold the left button to put the pen on the screen.
 - The gun sees the light of the picture under the mouse, as a real gun sees the beam, so games that test for the light work.

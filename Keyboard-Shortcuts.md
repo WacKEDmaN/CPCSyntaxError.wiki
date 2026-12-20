@@ -74,4 +74,4 @@ In the CPC layout (refer to [Keyboard, joysticks and mice](Keyboard-Joysticks-an
 | The CPC's `\` key | `\`, and on a UK keyboard also the key left of Z |
 | f0 to f9, f. and the small ENTER | The numeric keypad, or F1 to F10 |
 
-With joystick emulation on, the cursor keys, Ctrl and Alt are the joystick. Switch it off (**Input → Arrow keys as joystick**) to use them as the CPC's cursor keys, CONTROL and COPY.
+With joystick emulation on, the cursor keys, Ctrl and Alt are the joystick. Switch it off (**Input → Arrow keys as joystick**) to use them as the CPC's cursor keys, CONTROL and COPY. You can also [choose other keys](Keyboard-Joysticks-and-Mice#arrow-keys-as-joystick).

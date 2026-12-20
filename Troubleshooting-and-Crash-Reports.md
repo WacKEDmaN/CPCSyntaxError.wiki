@@ -38,6 +38,10 @@ A tool window (debugger, assembler, BASIC, DSK editor) has the focus. Click the 
 
 **Input → Arrow keys as joystick** is on. Switch it off to use them as the CPC's cursor keys.
 
+### A lightgun game does not follow the mouse
+
+The game needs a different gun. Choose another one in **Input → Lightgun and light pen**, then start the game again. Refer to [Lightguns and light pen](Keyboard-Joysticks-and-Mice#lightguns-and-light-pen).
+
 ### The mouse is stuck in the window
 
 The CPC's mouse has it. Press **F12** or the middle mouse button.
