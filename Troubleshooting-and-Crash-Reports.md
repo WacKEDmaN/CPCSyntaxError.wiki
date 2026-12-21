@@ -42,6 +42,10 @@ A tool window (debugger, assembler, BASIC, DSK editor) has the focus. Click the 
 
 The game needs a different gun. Choose another one in **Input → Lightgun and light pen**, then start the game again. Refer to [Lightguns and light pen](Keyboard-Joysticks-and-Mice#lightguns-and-light-pen).
 
+### A flashing colour drifts, or the picture flickers unevenly
+
+Your display does not refresh at a multiple of 50 Hz. Make sure that **Mix frames to the refresh** is on (Video settings → Scaling). For an exact result, set the display to 50 Hz or 100 Hz. Refer to [The display's refresh rate](Video-and-Monitor#the-displays-refresh-rate-v-sync).
+
 ### The mouse is stuck in the window
 
 The CPC's mouse has it. Press **F12** or the middle mouse button.
@@ -56,6 +60,7 @@ The assembler runs in the main window. A source with very large loops (`repeat` 
 
 ## Known issues
 
+- **The display's refresh rate**: on a display that is not 50, 100, 150 ... Hz, a colour that changes on every CPC picture can drift a little, also with the frame mix on. Refer to [The display's refresh rate](Video-and-Monitor#the-displays-refresh-rate-v-sync).
 - **SymAmp under SymbOS**: SA2 songs for 60 Hz or 70 Hz that set their speed in the pattern play about 1.4 times too slowly. The cause is SymAmp's player, not the emulator: a real CPC plays them at the same speed. For MP3 playback, fit a SYMBiFACE III.
 - **LambdaSpeak 3 in its Amdrum mode** takes all `&FFxx` ports. In that mode, the SYMBiFACE III's sound card does not answer.
 - **GFX9000**: tests on real hardware show that some commands sometimes fail; the emulator does not do this. The colour order of LMMV with DIX=1 is approximate.

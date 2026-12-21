@@ -14,6 +14,7 @@ The M4 ROM makes the SD card the current drive when the CPC starts, as on a real
 
 - `CAT`, `LOAD`, `RUN`, `SAVE` work on the card.
 - Long names and folders work: `|CD`, `|LS`, `|ERA`, `|REN`, `|COPYF`.
+- `CAT` shows a long name as a short name such as `MIDNIG~1.CPR`. That short name also opens the file: `RUN"MIDNIG~1.CPR"`, `|CD,"LONGCA~1"`, `|ERA` and launchers such as M4FE use it. The short names are the same as those on the raw card (SymbOS). They can change when files are added to or removed from the folder.
 - **A DSK image on the card opens as a folder**: type `|CD,"game.dsk"`, then `CAT`, `LOAD` and `RUN`. `|CD,".."` closes it again. The files are read-only there.
 - To use the floppy drive, type `|DISC`. `|SD` goes back to the card.
 - **SymbOS** reads and writes the card sector by sector, as one FAT16 disc.

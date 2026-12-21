@@ -44,7 +44,22 @@ With a GFX9000 fitted, the CPC screen and the GFX9000 screen each have their own
 
 - **Integer scaling**: each CPC pixel is a whole number of screen pixels. For the GFX9000 screen, each row is a whole number of screen pixels, and the width follows the shape of the monitor.
 - **Maintain aspect ratio**: the picture keeps its shape. Off: it fills the window.
+- **Mix frames to the refresh** (on by default). Refer to [The display's refresh rate](#the-displays-refresh-rate-v-sync).
 - **Fullscreen (F11)**, and **Full screen: the picture only** (full screen with no menus or windows).
+
+## The display's refresh rate (v-sync)
+
+A CPC sends 50 pictures a second, and a CPC monitor shows each one for the same 20 ms. A PC display refreshes at its own rate. The window shows one picture on each refresh.
+
+- **At 50, 100, 150, 200, 250 or 300 Hz**, each CPC picture gets the same number of refreshes. The window shows each picture whole. This is the exact result.
+- **At other rates** (60, 75, 85, 120, 144, 165, 240 Hz and more), the pictures cannot all get the same time. At 75 Hz, for example, they get 2 refreshes, then 1, then 2. A colour that changes on every picture then drifts: try `BORDER 22,17:INK 0,4,9:SPEED INK 1,1`. On a CPC monitor the border is one steady mixed colour.
+
+**Mix frames to the refresh** (Video settings → Scaling, on by default) makes each refresh show every CPC picture that is on during it, mixed by how long each one is on. The mix is made on light values, because the eye adds up light. Then the mixed colour stays almost steady at every refresh rate.
+
+- The mix is only for the window. Screenshots, recordings and the emulation do not change.
+- It is off at turbo, at other speeds, at pause, on a debugger step and on a timeline jump.
+- An LCD panel does not show a mixed picture with exactly the same light as two pictures one after the other, so a small drift can stay. For an exact result, set your display to 50 Hz or 100 Hz. On Windows: **Settings → System → Display → Advanced display → Choose a refresh rate**. Many monitors accept 50 Hz.
+- Turn the mix off if you want each refresh to show the newest picture whole.
 
 ## The CRT effect
 
