@@ -20,6 +20,7 @@ Each sound device has its own slider, from 0 to 200% of its own level. A **right
 | SYMBiFACE III | The SF3's sound card (MP3, samples, MIDI, web radio) |
 | PlayCity | The six AY channels of the PlayCity |
 | OPL4 | The OPL4 sound card |
+| Ultraboost HDMI | The sound of the Ultraboost card: its jingle, its SID, and its copy of the PlayCity |
 
 ## Machine noises
 

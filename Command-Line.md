@@ -121,6 +121,7 @@ For example: `--mouse "w120;j5,60;j16,2;tDIR;kEnter;sshot.bmp"`. This is enough 
 | Option | What it does |
 |---|---|
 | `--m4 <folder>` | An M4 Board, this folder its SD card |
+| `--m4-limit-256` | The M4's cartridge flash is 256 KiB, not 512 KiB |
 | `--multiface` | A Multiface II |
 | `--sf2` | A Symbiface II |
 | `--sf3` | A SYMBiFACE III |

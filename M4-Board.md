@@ -16,6 +16,8 @@ The M4 ROM makes the SD card the current drive when the CPC starts, as on a real
 - Long names and folders work: `|CD`, `|LS`, `|ERA`, `|REN`, `|COPYF`.
 - `CAT` shows a long name as a short name such as `MIDNIG~1.CPR`. That short name also opens the file: `RUN"MIDNIG~1.CPR"`, `|CD,"LONGCA~1"`, `|ERA` and launchers such as M4FE use it. The short names are the same as those on the raw card (SymbOS). They can change when files are added to or removed from the folder.
 - **A DSK image on the card opens as a folder**: type `|CD,"game.dsk"`, then `CAT`, `LOAD` and `RUN`. `|CD,".."` closes it again. The files are read-only there.
+- The board remembers its current folder for each card, also after you close the program. The list is in `m4cwd.txt`, beside `cpcse.ini`. `|CD,"/"` goes back to the root.
+- `|SNA,"file.sna"` loads a snapshot from the card (64K or 128K).
 - To use the floppy drive, type `|DISC`. `|SD` goes back to the card.
 - **SymbOS** reads and writes the card sector by sector, as one FAT16 disc.
 
@@ -30,7 +32,8 @@ The M4 ROM makes the SD card the current drive when the CPC starts, as on a real
 ## Other commands
 
 - `|M4ROMOFF` switches the M4's ROM off until the next power-on.
-- `|CTRUP` and `|CTR` load and start a cartridge image from the card (the M4's cartridge flash).
+- `|CTRUP` and `|CTR` load and start a cartridge image from the card (the M4's cartridge flash). The RAM stays as it was, so a launcher can give the game its save file.
+- **Expansions → Limit M4 cartridge flash to 256 KiB**: only the first 16 banks of a cartridge load, as on a board set to 32 ROM slots. Off: 512 KiB. It applies to the next `|CTRUP`.
 
 ## Folders shared with other devices
 

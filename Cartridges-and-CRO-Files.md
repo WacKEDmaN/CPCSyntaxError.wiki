@@ -26,6 +26,7 @@ The PicoGX is off until you add it. Select **Use a PicoGX** to add it. Clear it 
 
 Other buttons:
 
+- **Refresh:** reads the folder again. Use it after you add or change files in the folder.
 - **Last:** launches the last file again (the PicoGX puts it at the top of its menu).
 - **AutoFlash:** shows when the card's `PicoGX.cfg` has `AutoFlash=<file>` in its `[Special]` section.
 

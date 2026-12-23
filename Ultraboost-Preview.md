@@ -50,6 +50,17 @@ fitted.
 - The **Ultraboost HDMI** window (Window menu) shows the HDMI picture, with the same choices.
 - The colours are those of a V9990.
 
+## The HDMI sound
+
+The HDMI output has sound. The emulator plays it with the CPC's sound, and **Audio → Ultraboost HDMI** sets its level.
+
+- **A SID** (the C64's sound chip) at `&FAC0`, as on a Speak&SID: register n is at `&FAC0`+n. This plays a note of 440 Hz:
+  `OUT &FAD8,15:OUT &FAC0,&D6:OUT &FAC1,&1C:OUT &FAC3,8:OUT &FAC6,&F0:OUT &FAC4,&41`
+- **C64 tunes** (`.sid` files): insert `examples/ultraboost/sidplay.dsk` and type `RUN"SIDPLAY"`. Pick a tune. The arrow keys change the song, Space goes back to the list, and Esc stops.
+- **PlayCity**: with no PlayCity fitted, the card plays the sound that a program sends to a PlayCity. With a PlayCity fitted, you hear the PlayCity.
+- The CPC's own sound chip is not in this sound, because the emulator plays it already.
+- `|CFG,6,0` turns the HDMI sound off, and `|CFG,7,0` turns the start-up jingle off.
+
 ## Timing
 
 Each coprocessor command takes the time that it takes on the RP2350. The times were measured on
@@ -61,7 +72,7 @@ environment gives an instant card.
 
 `examples/ultraboost/ultraboost.dsk` and `examples/ultraboost/speedway.dsk` are in each package.
 `speedway.dsk` has SPEEDWAY (`RUN"SPEEDWAY"`), a race on three tracks. On `ultraboost.dsk`: `RUN"DISC"` gives a menu of the tests,
-demos and games (BASIC and machine code). The machine code sources, `ub.inc` (the card's ports and
+demos and games (BASIC and machine code). `sidplay.dsk` has the player for C64 tunes, with three original tunes. The machine code sources, `ub.inc` (the card's ports and
 commands for your own programs) and the source of the card's ROM are in `examples/ultraboost`.
 
 ## More

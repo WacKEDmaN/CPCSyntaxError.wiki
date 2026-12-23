@@ -17,6 +17,7 @@ Because of this, put the Windows and Linux program in a folder that you can writ
 
 | File or folder | What it holds |
 |---|---|
+| `m4cwd.txt` | The last folder of each M4 SD card. |
 | `cpcse.ini` | All the settings: the machine, the ROMs, the expansions, video, audio, input, the open windows, the recent files, the assembler's programs. Saved when the program closes. |
 | `cpcse_layout.ini` | The window layout (Dear ImGui's). **Window → Reset layout** puts back the default. |
 | `roms/` | The firmware and the ROMs (refer to [Installation and first start](Installation-and-First-Start)) |
