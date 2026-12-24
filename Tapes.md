@@ -9,7 +9,7 @@ Use the **Tape** window or **Media → Tape**.
 | Control | What it does |
 |---|---|
 | Insert tape... | Puts a `.cdt`, `.tzx`, `.tap` or `.wav` tape in the deck |
-| `|<` | Rewind to the start |
+| `\|<` | Rewind to the start |
 | `<<` | Rewind a block |
 | Play | Presses PLAY |
 | Rec | Presses RECORD (and PLAY) |
