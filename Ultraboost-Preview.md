@@ -12,8 +12,9 @@ now. Only the card's bus engine and its two cores are replaced by code for the P
 | A maths and 3D coprocessor | `&FF40-&FF4F` |
 | A ROM manager (load and edit ROMs) | `&FF50-&FF57` |
 | Its own V9990 (GFX9000 compatible), with an HDMI output | `&FF60-&FF6F` |
-| A test register (reads back the last byte written) | `&FF7E` |
-| The card's ID (reads `&55`) | `&FF7F` |
+| A test register (reads back the last byte written) | `&FF5E` |
+| The card's ID (reads `&55`) | `&FF5F` |
+| Its own OPL4, with the sound on HDMI | `&FFC4-&FFC7`, `&FF7E`, `&FF7F` |
 
 The card's own ROM (ROM 5) adds RSX commands: `|GFX`, `|GCLS`, `|GTRI`, `|GDISC`, `|CSIN`,
 `|CANVAS`, `|SCREEN` and many more. `|COPRO` and `|UB` list them on the screen.
@@ -30,7 +31,16 @@ The card's own ROM (ROM 5) adds RSX commands: `|GFX`, `|GCLS`, `|GTRI`, `|GDISC`
 
 The card has its own V9990. A GFX9000 is a different card with its own V9990. Both use
 `&FF60-&FF6F`, as the real boards do, so fit one or the other. The program warns you if both are
-fitted.
+fitted. The same is true for the OPL4 card: the Ultraboost has its own OPL4 at the same ports.
+
+## The card on the CPC's bus
+
+The card can stop the Z80 for a moment (1 ms at most each time) and move memory itself. The sound,
+the picture and the interrupts of the CPC go on.
+
+- `|BPUT,block,address,n` copies the card's memory into the CPC. `|BGET` copies the CPC's RAM into the card.
+- `|BFILL,address,n,byte` fills the CPC's memory.
+- `|BUS` says if the card can take the bus.
 
 ## The HDMI output
 
@@ -54,9 +64,9 @@ fitted.
 
 The HDMI output has sound. The emulator plays it with the CPC's sound, and **Audio → Ultraboost HDMI** sets its level.
 
-- **A SID** (the C64's sound chip) at `&FAC0`, as on a Speak&SID: register n is at `&FAC0`+n. This plays a note of 440 Hz:
-  `OUT &FAD8,15:OUT &FAC0,&D6:OUT &FAC1,&1C:OUT &FAC3,8:OUT &FAC6,&F0:OUT &FAC4,&41`
-- **C64 tunes** (`.sid` files): insert `examples/ultraboost/sidplay.dsk` and type `RUN"SIDPLAY"`. Pick a tune. The arrow keys change the song, Space goes back to the list, and Esc stops.
+- **An OPL4** (YMF278B) at `&FFC4-&FFC7`, `&FF7E` and `&FF7F`: 18 FM channels and 24 sample channels. SymbOS and SymAmp look for an OPL4 at these ports. The General MIDI instruments need your own copy of `yrw801.rom` in the `roms` folder.
+- **Songs** (MOD and VGM files): insert `examples/ultraboost/music.dsk` and type `RUN"MUSIC"`. Space goes back to the list, N plays the next song, and Esc stops. The card plays the song by itself. For discs of your own songs, refer to `make_disk.py` in `examples/ultraboost`.
+- **The scope**: `|GFX:|SCOPE,3` draws the sound on the HDMI screen. 1 is the waves, 2 is the spectrum, 3 is both, and 0 is off.
 - **PlayCity**: with no PlayCity fitted, the card plays the sound that a program sends to a PlayCity. With a PlayCity fitted, you hear the PlayCity.
 - The CPC's own sound chip is not in this sound, because the emulator plays it already.
 - `|CFG,6,0` turns the HDMI sound off, and `|CFG,7,0` turns the start-up jingle off.
@@ -72,7 +82,7 @@ environment gives an instant card.
 
 `examples/ultraboost/ultraboost.dsk` and `examples/ultraboost/speedway.dsk` are in each package.
 `speedway.dsk` has SPEEDWAY (`RUN"SPEEDWAY"`), a race on three tracks. On `ultraboost.dsk`: `RUN"DISC"` gives a menu of the tests,
-demos and games (BASIC and machine code). `sidplay.dsk` has the player for C64 tunes, with three original tunes. The machine code sources, `ub.inc` (the card's ports and
+demos and games (BASIC and machine code). `music.dsk` has the song player, with one original tune. The machine code sources, `ub.inc` (the card's ports and
 commands for your own programs) and the source of the card's ROM are in `examples/ultraboost`.
 
 ## More

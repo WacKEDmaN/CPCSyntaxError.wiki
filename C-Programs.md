@@ -43,7 +43,8 @@ Open the project's `src/main.c`. The build follows the project's `cfg/*.mk` file
 
 - **Asset steps** run first: images, Tiled maps, Arkos Tracker 3 music, packed data (zx0, zx1, zx7b, RLE-WB) and `.bin` files. Plus palettes (`CONVERT_PALETTE_PLUS`, `SET_PALETTE_PLUS`) and Plus hardware sprites (`SET_IMG_FORMAT spritehardware`) are made too. F9 runs only the steps whose outputs are older than their inputs. **Convert assets** runs all of them again.
 - The project's **disc and tape images** (DSK, CDT, FILE2SECTOR) are made as iDSK, cpc2cdt and RASM make them, and an **SNA** snapshot too.
-- All 60 example projects of CPCtelera_next 1.04a build and run.
+- All 61 example projects of the newest CPCtelera_next build and run, and all 60 of release 1.04a.
+- A cartridge project makes a `.cpr` file. **Build + run** puts it in the slot and starts it. A machine without the Plus hardware changes to a 6128 Plus first.
 - The library cache and the temporary files of the build are in the `cache` folder next to the program.
 
 ## Debugging C
